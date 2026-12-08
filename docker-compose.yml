@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  xray:
+    image: teddysun/xray:latest
+    container_name: xray-reality
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./config.json:/etc/xray/config.json:ro
+      - xray-logs:/var/log/xray
+    cap_add:
+      - NET_BIND_SERVICE
+    # Если порт 443 занят, раскомментируйте и измените:
+    # ports:
+    #   - "8443:443"
+    #   - "8080:80"
+    command: ["run", "-config", "/etc/xray/config.json"]
+    healthcheck:
+      test: ["CMD", "xray", "api", "statsquery", "-server=127.0.0.1:10085"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  xray-logs:
+    driver: local
+
+# Запуск:
+#   docker compose up -d
+# Логи:
+#   docker compose logs -f xray
+# Остановка:
+#   docker compose down
