@@ -6,10 +6,10 @@
 
 ```bash
 # Одной командой (замените на реальный URL когда выложите на GitHub):
-curl -fsSL https://raw.githubusercontent.com/<YOUR_REPO>/main/deploy.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ph3hn0/vpn-mask-project/main/deploy.sh | bash
 
 # Или скачайте и запустите:
-wget https://raw.githubusercontent.com/<YOUR_REPO>/main/deploy.sh
+wget https://raw.githubusercontent.com/ph3hn0/vpn-mask-project/main/deploy.sh
 chmod +x deploy.sh
 ./deploy.sh
 ```

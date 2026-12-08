@@ -52,7 +52,7 @@ log "Генерация конфигурации Reality..."
 cd /root
 if [[ ! -f generate-config.sh ]]; then
     # Скачиваем генератор если нет локально
-    curl -fsSL -o generate-config.sh https://raw.githubusercontent.com/<YOUR_REPO>/main/generate-config.sh
+    curl -fsSL https://raw.githubusercontent.com/ph3hn0/vpn-mask-project/main/deploy.sh
     chmod +x generate-config.sh
 fi
 
